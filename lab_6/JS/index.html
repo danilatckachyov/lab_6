@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript FP Demo</title>
+</head>
+<body>
+    <div id="app"></div>
+    
+    <script type="module">
+        // Демонстрация работы
+        const createCounter = () => {
+            let count = 0;
+            return {
+                increment: () => ++count,
+                decrement: () => --count,
+                getCount: () => count
+            };
+        };
+        
+        const counter = createCounter();
+        console.log('Counter demo:');
+        console.log(counter.increment());
+        console.log(counter.increment());
+        
+        // Демонстрация обработки данных
+        const users = [
+            { name: 'John', age: 25, city: 'New York', active: true, email: 'john@example.com' },
+            { name: 'Jane', age: 30, city: 'Boston', active: false, email: 'jane@example.com' }
+        ];
+        
+        const processUsers = (users) => {
+            const avgAge = users.reduce((sum, u) => sum + u.age, 0) / users.length;
+            const byCity = users.reduce((acc, u) => {
+                acc[u.city] = (acc[u.city] || 0) + 1;
+                return acc;
+            }, {});
+            const activeEmails = users.filter(u => u.active).map(u => u.email);
+            return { avgAge, byCity, activeEmails };
+        };
+        
+        console.log('Processed users:', processUsers(users));
+    </script>
+</body>
+</html>
+
